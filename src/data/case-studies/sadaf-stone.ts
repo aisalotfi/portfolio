@@ -1,3 +1,4 @@
+import { frameCaseStudy } from "./frame";
 import { resumeLinks } from "@/data/resume";
 import type { Locale } from "@/i18n";
 import type { ProjectAccent } from "@/data/projects";
@@ -63,18 +64,18 @@ const nobatino: CaseStudy = {
       problem:
         "Beauty bookings span several connected roles and time-sensitive decisions. Customers need a clear path from salon discovery to an available appointment, salons need one reliable operational view, and central administrators need tools to review salons and supervise the platform without creating conflicting records.",
       solution:
-        "I developed a responsive Persian RTL experience with coordinated customer, salon, and central administration flows. Typed validation, PostgreSQL and Prisma-backed data, a Persian calendar, availability handling, and safeguards against overlapping reservations keep the booking journey consistent from discovery through follow-up.",
+        "I built separate customer, salon, and administration workflows around a shared PostgreSQL appointment model. The booking service reserves the required time slots in a single Prisma transaction. A unique constraint on each reserved slot prevents concurrent requests from claiming the same time. If another request has already reserved a slot, the API returns a conflict and asks the customer to choose a different time.",
       responsibilities: [
         "Designed and implemented the responsive Persian RTL customer experience",
         "Built salon discovery, service selection, availability, booking, and appointment tracking flows",
         "Implemented the salon panel for services, staff, working schedules, appointments, and discounts",
         "Built central administration workflows for salon review and platform oversight",
-        "Integrated typed validation, Persian calendar behavior, and overlapping-booking safeguards",
+        "Integrated input validation, the Persian calendar, and passkey sign-in for salon accounts",
       ],
       challenges: [
         {
           title: "Reliable availability",
-          text: "Availability had to remain understandable to customers while preventing two bookings from claiming the same salon, service, staff, and time combination.",
+          text: "Availability can change between viewing a slot and submitting a booking. The database is the final authority. A regression test submits two requests for the same slot and checks for one successful booking and one HTTP 409 conflict.",
         },
         {
           title: "Three connected roles",
@@ -86,7 +87,7 @@ const nobatino: CaseStudy = {
         },
       ],
       outcome:
-        "Nobatino delivers a unified booking workflow across responsive customer, salon, and central administration interfaces, with Persian calendar support and protection against overlapping reservations for the same time slot.",
+        "Customers can search for salons, book appointments and track them in one workflow. Salons manage appointments and staff schedules in a dedicated panel, while central administrators review salon records.",
       lessons: [
         "Booking interfaces are only trustworthy when availability rules are enforced beyond the screen",
         "Role-specific panels work best when they share one clear appointment model",
@@ -104,18 +105,18 @@ const nobatino: CaseStudy = {
       problem:
         "رزرو خدمات زیبایی چند نقش و چند تصمیم وابسته به زمان را به هم متصل می‌کند. مشتری به مسیری روشن از یافتن سالن تا انتخاب زمان آزاد نیاز دارد، سالن باید عملیات روزانه را در یک نمای قابل اعتماد مدیریت کند و مدیر مرکزی نیز باید بتواند سالن‌ها و بخش‌های سامانه را بدون ایجاد داده‌های متناقض بررسی کند.",
       solution:
-        "تجربه‌ای واکنش‌گرا، فارسی و راست‌به‌چپ با جریان‌های هماهنگ مشتری، سالن و مدیریت مرکزی پیاده‌سازی کردم. اعتبارسنجی نوع‌دار، داده‌های مبتنی بر PostgreSQL و Prisma، تقویم فارسی، مدیریت ظرفیت و سازوکار جلوگیری از رزرو هم‌زمان، مسیر رزرو را از جست‌وجو تا پیگیری منسجم نگه می‌دارند.",
+        "فرایندهای مشتری، سالن و مدیریت مرکزی را بر پایهٔ مدل مشترک نوبت در PostgreSQL توسعه دادم. سرویس رزرو همهٔ بازه‌های لازم برای یک نوبت را در یک تراکنش Prisma ثبت می‌کند. قید یکتایی روی شناسهٔ هر بازهٔ رزروشده مانع ثبت هم‌زمان دو رزرو برای همان بازه می‌شود. در صورت تداخل، API از مشتری می‌خواهد زمان دیگری انتخاب کند.",
       responsibilities: [
         "طراحی و پیاده‌سازی تجربه واکنش‌گرای فارسی و راست‌به‌چپ مشتری",
         "ساخت جریان جست‌وجوی سالن، انتخاب خدمت، مشاهده زمان آزاد، رزرو و پیگیری نوبت",
         "پیاده‌سازی پنل سالن برای خدمات، کارکنان، برنامه کاری، نوبت‌ها و تخفیف‌ها",
         "ساخت جریان‌های مدیریت مرکزی برای بررسی سالن و نظارت بر سامانه",
-        "یکپارچه‌سازی اعتبارسنجی نوع‌دار، تقویم فارسی و جلوگیری از رزرو هم‌زمان",
+        "پیاده‌سازی اعتبارسنجی ورودی، تقویم فارسی و ورود با Passkey برای حساب سالن‌ها",
       ],
       challenges: [
         {
           title: "ظرفیت زمانی قابل اعتماد",
-          text: "زمان‌های آزاد باید برای مشتری شفاف می‌ماندند و هم‌زمان سامانه اجازه نمی‌داد دو رزرو، یک ترکیب سالن، خدمت، کارمند و بازه زمانی را تصاحب کنند.",
+          text: "ممکن است زمان آزاد از لحظهٔ نمایش تا ثبت درخواست تغییر کند. وضعیت نهایی را پایگاه داده تعیین می‌کند. آزمون رگرسیون دو درخواست هم‌زمان برای یک بازه می‌فرستد و بررسی می‌کند که یکی موفق شود و دیگری پاسخ تداخل HTTP 409 بگیرد.",
         },
         {
           title: "سه نقش به‌هم‌پیوسته",
@@ -123,11 +124,11 @@ const nobatino: CaseStudy = {
         },
         {
           title: "تعامل طبیعی فارسی",
-          text: "چیدمان RTL، تایپوگرافی وزیرمتن، تاریخ فارسی، صفحه‌های فشرده موبایل و بازخورد فرم‌ها باید بومی و طبیعی می‌بودند، نه نسخه‌ای برگردان‌شده از رابط LTR.",
+          text: "چیدمان راست‌به‌چپ، قلم وزیرمتن، نمایش تاریخ فارسی و بازخورد فرم‌ها برای استفاده از مسیر رزرو در صفحه‌های کوچک طراحی شدند.",
         },
       ],
       outcome:
-        "نوبتینو جریان یکپارچه رزرو را در رابط‌های واکنش‌گرای مشتری، سالن و مدیریت مرکزی فراهم می‌کند؛ همراه با تقویم فارسی و محافظت در برابر رزرو هم‌زمان یک بازه.",
+        "مشتری می‌تواند از جست‌وجوی سالن تا ثبت و پیگیری نوبت را در یک مسیر طی کند. سالن نوبت‌ها و برنامهٔ کارکنان را در پنل اختصاصی مدیریت می‌کند و مدیر مرکزی وضعیت سالن‌ها را بررسی می‌کند.",
       lessons: [
         "رابط رزرو فقط زمانی قابل اعتماد است که قواعد ظرفیت فراتر از صفحه اجرا شوند",
         "پنل‌های نقش‌محور با یک مدل روشن و مشترک از نوبت بهتر کار می‌کنند",
@@ -145,18 +146,18 @@ const nobatino: CaseStudy = {
       problem:
         "Beauty-Termine verbinden mehrere Rollen und zeitkritische Entscheidungen. Kunden brauchen einen klaren Weg von der Salonsuche bis zum freien Termin, Salons eine verlässliche operative Sicht und die zentrale Verwaltung Werkzeuge zur Prüfung und Aufsicht ohne widersprüchliche Datensätze.",
       solution:
-        "Ich entwickelte eine responsive persische RTL-Oberfläche mit abgestimmten Abläufen für Kunden, Salons und zentrale Administration. Typisierte Validierung, PostgreSQL und Prisma, persischer Kalender, Verfügbarkeitslogik und Schutz vor Überschneidungen halten den Buchungsweg konsistent.",
+        "Ich entwickelte getrennte Abläufe für Kundschaft, Salons und die zentrale Verwaltung auf Basis eines gemeinsamen Terminmodells in PostgreSQL. Die Buchungslogik reserviert alle benötigten Zeitfenster in einer einzigen Prisma-Transaktion. Eine Eindeutigkeitsbedingung verhindert, dass konkurrierende Anfragen dasselbe Zeitfenster belegen. Bei einem Konflikt fordert die API zur Auswahl eines anderen Termins auf.",
       responsibilities: [
         "Responsive persische RTL-Kundenerfahrung gestaltet und umgesetzt",
         "Salonsuche, Leistungsauswahl, Verfügbarkeit, Buchung und Terminverfolgung entwickelt",
         "Salonbereich für Leistungen, Mitarbeitende, Arbeitspläne, Termine und Rabatte umgesetzt",
         "Zentrale Verwaltungsabläufe für Salonprüfung und Plattformaufsicht entwickelt",
-        "Typisierte Validierung, persischen Kalender und Doppelbuchungsschutz integriert",
+        "Eingabevalidierung, persischen Kalender und Passkey-Anmeldung für Salon-Konten integriert",
       ],
       challenges: [
         {
           title: "Verlässliche Verfügbarkeit",
-          text: "Freie Zeiten mussten für Kunden verständlich bleiben, während dieselbe Kombination aus Salon, Leistung, Mitarbeitenden und Zeitfenster nicht doppelt gebucht werden durfte.",
+          text: "Zwischen der Anzeige eines freien Zeitfensters und dem Absenden einer Buchung kann sich die Verfügbarkeit ändern. Die Datenbank entscheidet über die endgültige Belegung. Ein Regressionstest prüft bei zwei gleichzeitigen Anfragen auf genau eine erfolgreiche Buchung und einen Konflikt mit HTTP 409.",
         },
         {
           title: "Drei verbundene Rollen",
@@ -168,7 +169,7 @@ const nobatino: CaseStudy = {
         },
       ],
       outcome:
-        "Nobatino bietet einen durchgängigen Buchungsablauf in responsiven Kunden-, Salon- und Verwaltungsoberflächen – mit persischem Kalender und Schutz vor überschneidenden Reservierungen.",
+        "Die Kundschaft kann Salons suchen, Termine buchen und diese verfolgen. Salons verwalten Termine und Personaleinsatz in einem eigenen Bereich. Die zentrale Verwaltung kann Saloneinträge prüfen.",
       lessons: [
         "Buchungsoberflächen sind nur vertrauenswürdig, wenn Verfügbarkeitsregeln auch serverseitig gelten",
         "Rollenbereiche funktionieren am besten mit einem gemeinsamen klaren Terminmodell",
@@ -816,7 +817,7 @@ const kansha: CaseStudy = {
   },
 };
 
-export const caseStudies: CaseStudy[] = [nobatino, sadafStone, nova, riora, rivana, kansha];
+export const caseStudies: CaseStudy[] = [nobatino, frameCaseStudy, sadafStone, nova, riora, rivana, kansha];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((cs) => cs.slug === slug);

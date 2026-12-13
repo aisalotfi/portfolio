@@ -55,9 +55,9 @@ const additionalProjects: Project[] = resumeProjects
     });
     return {
       slug,
-      accent: slug === "frame" ? "amethyst" : "copper",
+      accent: "amethyst",
       technologies: [...stack],
-      links: href ? { live: href } : undefined,
+      links: { caseStudySlug: slug, ...(href ? { live: href } : {}) },
       texts: { en: localize(texts.en), de: localize(texts.de), fa: localize(texts.fa) },
     };
   });

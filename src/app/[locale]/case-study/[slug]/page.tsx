@@ -66,7 +66,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const t = cs.texts[locale];
 
   return (
-    <main className="relative min-h-screen pb-24 pt-28 md:pt-36">
+    <div className="relative min-h-screen pb-24 pt-28 md:pt-36">
       <div className="mx-auto max-w-4xl px-6 md:px-12 lg:px-24">
         <Link
           href={`/${locale}/#projects`}
@@ -197,7 +197,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </SectionBlock>
         </article>
       </div>
-    </main>
+    </div>
   );
 }
 
