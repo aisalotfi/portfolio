@@ -35,25 +35,6 @@ type Project = {
 
 export const resumeProjects: readonly Project[] = [
   {
-    slug: "frame",
-    name: "Frame",
-    stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Sharp", "MinIO", "Docker Compose"],
-    texts: {
-      en: { title: "Multi-tenant photo selection platform", status: "Public pilot deployed October 2026", bullets: [
-        "Built private galleries and client photo selection with studio-scoped access, role checks and Argon2id password hashing.",
-        "Separated the API and image worker. Used BullMQ and Redis for deduplication, retries and recovery, and MinIO for signed transfers and watermarked previews.",
-      ] },
-      de: { title: "Mandantenfähige Plattform für Bildauswahl", status: "Pilotversion im Oktober 2026 öffentlich bereitgestellt", bullets: [
-        "Private Galerien und Bildauswahl mit mandantenbezogenen Zugriffen, Rollenprüfungen und Passwort-Hashing mit Argon2id entwickelt.",
-        "API und Bildverarbeitung getrennt. BullMQ und Redis für Deduplizierung, Wiederholungen und Wiederherstellung eingesetzt, MinIO für signierte Dateiübertragungen und Vorschaubilder mit Wasserzeichen.",
-      ] },
-      fa: { title: "سامانهٔ چندمستأجری انتخاب عکس", status: "استقرار آزمایشی عمومی در اکتبر ۲۰۲۶", bullets: [
-        "گالری‌های خصوصی و فرایند انتخاب عکس را با جداسازی داده‌های آتلیه‌ها، کنترل دسترسی مبتنی بر نقش و هش‌کردن گذرواژه‌ها با Argon2id پیاده‌سازی کردم.",
-        "پردازش تصویر را از API جدا کردم و با BullMQ و Redis از ثبت کارهای تکراری جلوگیری کردم و امکان اجرای مجدد و بازیابی کارهای متوقف‌شده را فراهم کردم. برای انتقال فایل از پیوندهای امضاشدهٔ MinIO استفاده کردم و پیش‌نمایش‌های دارای واترمارک ارائه دادم.",
-      ] },
-    },
-  },
-  {
     slug: "nobatino",
     name: "Nobatino",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Zod", "WebAuthn"],
@@ -70,6 +51,25 @@ export const resumeProjects: readonly Project[] = [
       fa: { title: "سامانهٔ رزرو نوبت و مدیریت سالن", status: "برنامهٔ وب مستقرشده", bullets: [
         "فرایندهای رزرو نوبت، تنظیم برنامهٔ کاری کارکنان و مدیریت سامانه را برای مشتریان، سالن‌ها و مدیران مرکزی توسعه دادم.",
         "برای جلوگیری از رزرو هم‌زمان یک بازهٔ زمانی، از تراکنش‌ها و قید یکتایی PostgreSQL استفاده کردم. ورود با Passkey را برای سالن‌ها پیاده‌سازی کردم و برای درخواست‌های رزرو هم‌زمان آزمون خودکار نوشتم.",
+      ] },
+    },
+  },
+  {
+    slug: "frame",
+    name: "Frame",
+    stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Sharp", "MinIO", "Docker Compose"],
+    texts: {
+      en: { title: "Multi-tenant photo selection platform", status: "Public pilot deployed October 2026", bullets: [
+        "Built private galleries and client photo selection with studio-scoped access, role checks and Argon2id password hashing.",
+        "Separated the API and image worker. Used BullMQ and Redis for deduplication, retries and recovery, and MinIO for signed transfers and watermarked previews.",
+      ] },
+      de: { title: "Mandantenfähige Plattform für Bildauswahl", status: "Pilotversion im Oktober 2026 öffentlich bereitgestellt", bullets: [
+        "Private Galerien und Bildauswahl mit mandantenbezogenen Zugriffen, Rollenprüfungen und Passwort-Hashing mit Argon2id entwickelt.",
+        "API und Bildverarbeitung getrennt. BullMQ und Redis für Deduplizierung, Wiederholungen und Wiederherstellung eingesetzt, MinIO für signierte Dateiübertragungen und Vorschaubilder mit Wasserzeichen.",
+      ] },
+      fa: { title: "سامانهٔ چندمستأجری انتخاب عکس", status: "استقرار آزمایشی عمومی در اکتبر ۲۰۲۶", bullets: [
+        "گالری‌های خصوصی و فرایند انتخاب عکس را با جداسازی داده‌های آتلیه‌ها، کنترل دسترسی مبتنی بر نقش و هش‌کردن گذرواژه‌ها با Argon2id پیاده‌سازی کردم.",
+        "پردازش تصویر را از API جدا کردم و با BullMQ و Redis از ثبت کارهای تکراری جلوگیری کردم و امکان اجرای مجدد و بازیابی کارهای متوقف‌شده را فراهم کردم. برای انتقال فایل از پیوندهای امضاشدهٔ MinIO استفاده کردم و پیش‌نمایش‌های دارای واترمارک ارائه دادم.",
       ] },
     },
   },
@@ -152,28 +152,9 @@ export const resumeProjects: readonly Project[] = [
       ] },
     },
   },
-  {
-    slug: "super-action",
-    name: "Super Action",
-    stack: ["Next.js", "React", "TypeScript"],
-    texts: {
-      en: { title: "Bilingual industrial product catalog", status: "Interactive frontend prototype", bullets: [
-        "Built Persian and English catalog routes with category filtering, multi-keyword search and Persian character normalization.",
-        "Carried product and category context into prefilled quotation forms.",
-      ] },
-      de: { title: "Zweisprachiger Katalog für Industrieprodukte", status: "Interaktiver Frontend-Prototyp", bullets: [
-        "Persische und englische Katalogseiten mit Kategoriefiltern, Mehrwortsuche und Normalisierung persischer Zeichen entwickelt.",
-        "Produkt- und Kategoriedaten zur Vorbelegung des Anfrageformulars übernommen.",
-      ] },
-      fa: { title: "کاتالوگ دوزبانهٔ محصولات صنعتی", status: "نمونهٔ اولیهٔ تعاملی رابط کاربری", bullets: [
-        "کاتالوگ فارسی و انگلیسی را با فیلتر دسته‌بندی، جست‌وجوی چندواژه‌ای و یکسان‌سازی نویسه‌های فارسی توسعه دادم.",
-        "اطلاعات محصول و دسته‌بندی را برای تکمیل خودکار فیلدهای مرتبط به فرم استعلام قیمت منتقل کردم.",
-      ] },
-    },
-  },
 ];
 
-export const pdfProjectSlugs: readonly string[] = ["frame", "nobatino", "nova", "kartora", "rivana", "riora"];
+export const pdfProjectSlugs: readonly string[] = ["nobatino", "frame", "nova", "kartora", "rivana", "riora"];
 
 interface Experience {
   role: string;
