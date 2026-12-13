@@ -1,3 +1,4 @@
+import { person } from "@/data/resume";
 import { Container } from "@/components/ui/Container";
 import type { Dictionary, Locale } from "@/i18n";
 
@@ -16,10 +17,10 @@ export function Footer({ locale, dict }: FooterProps) {
     { href: "#contact", label: dict.nav.contact },
   ];
   const socials = [
-    { href: "https://github.com/aisalotfi", label: "GitHub" },
-    { href: "https://linkedin.com/in/aisalotfi", label: "LinkedIn" },
-    { href: "mailto:aisalotfi2706@gmail.com", label: "Email" },
-    { href: "tel:+989050604955", label: "Phone" },
+    { href: person.github, label: "GitHub" },
+    { href: person.linkedin, label: "LinkedIn" },
+    { href: `mailto:${person.email}`, label: "Email" },
+    { href: person.phoneHref, label: "Phone" },
     { href: "https://t.me/aisalotfi", label: "Telegram" },
     { href: "https://wa.me/989050604955", label: "WhatsApp" },
   ];

@@ -13,19 +13,6 @@ export interface ExperienceItem {
   description: string;
 }
 
-export interface SkillCategory {
-  /** Translation key of the category — see skillCategories in data/skills.ts */
-  key:
-    | "frontend"
-    | "backend"
-    | "database"
-    | "mobile"
-    | "devops"
-    | "design"
-    | "practices";
-  items: string[];
-}
-
 export interface Dictionary {
   meta: {
     title: string;
@@ -79,8 +66,6 @@ export interface Dictionary {
     headline2: string;
     description: string;
     coreLabel: string;
-    coreStack: string[];
-    categories: SkillCategory[];
   };
   about: {
     sectionLabel: string;
@@ -143,21 +128,6 @@ export interface Dictionary {
     title: string;
     description: string;
     cta: string;
-  };
-  resumePage: {
-    meta: { title: string; description: string };
-    introduction: string;
-    backToHome: string;
-    educationTitle: string;
-    projectsTitle: string;
-    experienceTitle: string;
-    skillsTitle: string;
-    skillCategories: SkillCategory[];
-    education: { degree: string; school: string; year: string };
-    projects: { name: string; tech: string[] }[];
-    experience: ExperienceItem[];
-    downloadPdf: string;
-    downloadNote: string;
   };
   footer: {
     crafted: string;

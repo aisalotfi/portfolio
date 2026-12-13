@@ -1,3 +1,4 @@
+import { resumeLinks } from "@/data/resume";
 import type { Locale } from "@/i18n";
 import type { ProjectAccent } from "@/data/projects";
 
@@ -47,7 +48,7 @@ const nobatino: CaseStudy = {
     "Lucide React",
     "Vazirmatn",
   ],
-  links: { live: "https://nobatinoo.ir" },
+  links: { live: resumeLinks.nobatino },
   coverImage: "/projects/nobatino-portfolio-cover.png",
   coverWidth: 3200,
   coverHeight: 2000,
@@ -182,7 +183,7 @@ const sadafStone: CaseStudy = {
   slug: "sadaf-stone",
   accent: "copper",
   technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "next-intl"],
-  links: { live: "https://sadafstonee.ir/fa" },
+  links: { live: resumeLinks.sadafStone },
   coverImage: "/projects/sadaf-stone-portfolio-showcase.png",
   texts: {
     en: {
@@ -309,7 +310,7 @@ const nova: CaseStudy = {
   slug: "nova",
   accent: "amethyst",
   technologies: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "TanStack Query"],
-  links: { live: "https://nova.aisalotfi.ir" },
+  links: { live: resumeLinks.nova },
   coverImage: "/projects/nova-portfolio-showcase.png",
   texts: {
     en: {
@@ -562,7 +563,7 @@ const rivana: CaseStudy = {
   slug: "rivana",
   accent: "emerald",
   technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Zustand"],
-  links: { live: "https://rivana.aisalotfi.ir" },
+  links: { live: resumeLinks.rivana },
   coverImage: "/projects/rivana-portfolio-showcase.png",
   texts: {
     en: {

@@ -1,3 +1,4 @@
+import { person, resumeCopy } from "@/data/resume";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -55,7 +56,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  const baseUrl = "https://aisalotfi.ir";
+  const baseUrl = person.site;
 
   const ogLocaleMap: Record<string, string> = {
     fa: "fa_IR",
@@ -120,7 +121,7 @@ export async function generateMetadata({
 }
 
 function StructuredData({ locale }: { locale: Locale }) {
-  const baseUrl = "https://aisalotfi.ir";
+  const baseUrl = person.site;
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -137,7 +138,7 @@ function StructuredData({ locale }: { locale: Locale }) {
         "@id": `${baseUrl}/#person`,
         name: "Aisa Lotfi",
         url: baseUrl,
-        jobTitle: "Full-Stack Web & Mobile Developer",
+        jobTitle: resumeCopy[locale].title,
         knowsLanguage: ["Persian", "English", "German"],
         address: {
           "@type": "PostalAddress",
@@ -145,8 +146,8 @@ function StructuredData({ locale }: { locale: Locale }) {
           addressCountry: "IR",
         },
         sameAs: [
-          "https://github.com/aisalotfi",
-          "https://linkedin.com/in/aisalotfi",
+          person.github,
+          person.linkedin,
         ],
       },
       {
@@ -220,7 +221,7 @@ export default async function LocaleLayout({
         </a>
         <ScrollProgress />
         <Navbar locale={locale as Locale} dict={dict} />
-        <main id="main" className="relative z-10">
+        <main id="main" tabIndex={-1} className="relative z-10 scroll-mt-24">
           {children}
         </main>
         <Footer locale={locale as Locale} dict={dict} />

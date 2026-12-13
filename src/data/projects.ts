@@ -1,3 +1,4 @@
+import { resumeLinks, resumeProjects } from "@/data/resume";
 import type { Locale } from "@/i18n";
 
 export type ProjectAccent = "amethyst" | "emerald" | "sapphire" | "copper";
@@ -43,6 +44,24 @@ export interface Project {
   texts: Record<Locale, ProjectTexts>;
 }
 
+const additionalProjects: Project[] = resumeProjects
+  .filter(({ slug }) => slug === "frame" || slug === "super-action")
+  .map(({ slug, name, stack, href, texts }) => {
+    const localize = ({ title, status, bullets }: typeof texts.en) => ({
+      title: name,
+      subtitle: title,
+      description: status,
+      results: [...bullets],
+    });
+    return {
+      slug,
+      accent: slug === "frame" ? "amethyst" : "copper",
+      technologies: [...stack],
+      links: href ? { live: href } : undefined,
+      texts: { en: localize(texts.en), de: localize(texts.de), fa: localize(texts.fa) },
+    };
+  });
+
 const projectList: Project[] = [
   {
     slug: "nobatino",
@@ -59,7 +78,7 @@ const projectList: Project[] = [
       "Vazirmatn",
     ],
     links: {
-      live: "https://nobatinoo.ir",
+      live: resumeLinks.nobatino,
       caseStudySlug: "nobatino",
     },
     coverImage: "/projects/nobatino-portfolio-cover.png",
@@ -114,7 +133,7 @@ const projectList: Project[] = [
     featured: true,
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "next-intl"],
     links: {
-      live: "https://sadafstonee.ir/fa",
+      live: resumeLinks.sadafStone,
       caseStudySlug: "sadaf-stone",
     },
     coverImage: "/projects/sadaf-stone-portfolio-showcase.png",
@@ -126,7 +145,7 @@ const projectList: Project[] = [
           "A multilingual B2B/B2C platform for an Iranian natural-stone manufacturer, combining a searchable product catalog, detailed stone specifications, quotation workflows, and international SEO.",
         results: [
           "Four-language RTL/LTR product experience",
-          "132 indexed catalog and content routes",
+          "132 catalog and content routes listed in the sitemap",
           "Production website with tested quote workflows",
         ],
       },
@@ -137,7 +156,7 @@ const projectList: Project[] = [
           "پلتفرم B2B و B2C کارخانه سنگ صدف برای معرفی و جست‌وجوی محصولات، نمایش مشخصات فنی سنگ‌ها، ثبت درخواست قیمت و حضور حرفه‌ای در بازارهای داخلی و بین‌المللی.",
         results: [
           "تجربه چهارزبانه با پشتیبانی کامل RTL و LTR",
-          "۱۳۲ مسیر محتوایی و محصول قابل ایندکس",
+          "۱۳۲ مسیر محصول و محتوا در نقشهٔ سایت",
           "وب‌سایت عملیاتی با فرایند تست‌شده درخواست قیمت",
         ],
       },
@@ -148,7 +167,7 @@ const projectList: Project[] = [
           "Eine mehrsprachige B2B/B2C-Plattform für einen iranischen Natursteinhersteller mit durchsuchbarem Katalog, technischen Produktdaten, Angebotsanfragen und internationaler SEO-Struktur.",
         results: [
           "Vier Sprachen mit vollständiger RTL/LTR-Unterstützung",
-          "132 indexierbare Produkt- und Inhaltsrouten",
+          "132 Produkt- und Inhaltsseiten in der Sitemap",
           "Produktive Website mit getesteten Angebotsabläufen",
         ],
       },
@@ -204,7 +223,7 @@ const projectList: Project[] = [
     accent: "amethyst",
     technologies: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "TanStack Query"],
     links: {
-      live: "https://nova.aisalotfi.ir",
+      live: resumeLinks.nova,
       caseStudySlug: "nova",
     },
     coverImage: "/projects/nova-portfolio-showcase.png",
@@ -293,7 +312,7 @@ const projectList: Project[] = [
     accent: "emerald",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Zustand"],
     links: {
-      live: "https://rivana.aisalotfi.ir",
+      live: resumeLinks.rivana,
       caseStudySlug: "rivana",
     },
     coverImage: "/projects/rivana-portfolio-showcase.png",
@@ -379,6 +398,7 @@ const projectList: Project[] = [
       },
     },
   },
+  ...additionalProjects,
 ];
 
 export interface ResolvedProject extends ProjectTexts {

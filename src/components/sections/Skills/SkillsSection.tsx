@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/motion/Reveal";
-import { categoryLabel } from "@/data/skills";
+import { coreStack, getResume } from "@/data/resume";
 import type { Dictionary, Locale } from "@/i18n";
 
 interface SkillsSectionProps {
@@ -35,7 +35,7 @@ export function SkillsSection({ locale, dict }: SkillsSectionProps) {
               {dict.skills.coreLabel}
             </h3>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-              {dict.skills.coreStack.map((tech) => (
+              {coreStack.map((tech) => (
                 <li
                   key={tech}
                   className="font-display text-xl text-soft-white md:text-2xl"
@@ -49,11 +49,11 @@ export function SkillsSection({ locale, dict }: SkillsSectionProps) {
 
         {/* Categorized skills */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {dict.skills.categories.map((cat, i) => (
-            <Reveal key={cat.key} delay={Math.min(i * 60, 240)}>
+          {getResume(locale).skills.map((cat, i) => (
+            <Reveal key={cat.label} delay={Math.min(i * 60, 240)}>
               <div className="glass h-full rounded-3xl p-6 transition-[border-color,background-color,transform] duration-500 hover:-translate-y-1 hover:border-accent/30 hover:bg-white/[0.05] md:p-7">
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent-light">
-                  {categoryLabel(cat.key, locale)}
+                  {cat.label}
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {cat.items.map((item) => (

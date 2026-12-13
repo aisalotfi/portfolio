@@ -1,10 +1,10 @@
+import { getResume, person, resumeCopy } from "@/data/resume";
 import type { Dictionary } from "../types";
 
 const de: Dictionary = {
   meta: {
-    title: "Aisa Lotfi | Full-Stack-Web- und Mobile-Entwickler",
-    description:
-      "Full-Stack-Web- und Mobile-Entwickler – moderne, skalierbare Produkte vom Interface bis zum Backend mit React, Next.js, React Native, Node.js und PostgreSQL. Fokus auf Performance, saubere Architektur und durchdachte User Experience.",
+    title: `${resumeCopy.de.name} | ${resumeCopy.de.title}`,
+    description: resumeCopy.de.summary,
     keywords:
       "Full-Stack-Entwickler, Webentwickler, Mobile Developer, React Entwickler, Next.js Entwickler, NestJS, React Native, TypeScript, PostgreSQL, Supabase, Aisa Lotfi",
   },
@@ -15,7 +15,7 @@ const de: Dictionary = {
     skills: "Skills",
     about: "Über mich",
     contact: "Kontakt",
-    name: "Aisa Lotfi",
+    name: resumeCopy.de.name,
     toggleMenu: "Menü umschalten",
     resume: "Lebenslauf",
   },
@@ -30,10 +30,9 @@ const de: Dictionary = {
 
   hero: {
     badge: "Verfügbar",
-    name: "Aisa Lotfi",
-    role: "Full-Stack-Web- und Mobile-Entwickler",
-    tagline:
-      "Ich entwickle moderne, skalierbare Web- und Mobile-Produkte – vom Interface bis zum Backend – mit Fokus auf Performance, saubere Architektur und durchdachte User Experience.",
+    name: resumeCopy.de.name,
+    role: resumeCopy.de.title,
+    tagline: "Ich entwickle Full-Stack-Anwendungen für Terminbuchung, Onlinehandel und private Galerien – von der Oberfläche und API bis zur Datenbank und Bereitstellung.",
     ctaWork: "Projekte ansehen",
     ctaContact: "Kontakt aufnehmen",
     socialsLabel: "Zu finden auf",
@@ -59,24 +58,7 @@ const de: Dictionary = {
     headline2: "Werdegang.",
     description:
       "Praxiserfahrung in der Entwicklung echter Software in einem professionellen Umfeld.",
-    items: [
-      {
-        role: "Praktikum als Full-Stack-Entwickler",
-        company: "Shabakeh Avin Radin",
-        organization: "Technologiepark Hamedan",
-        website: { href: "https://avinradin.com/", label: "Unternehmenswebsite" },
-        period: "1 Jahr",
-        description:
-          "Einjähriges Praktikum in der Full-Stack-Webentwicklung – Mitarbeit an Produktivsoftware über Interface, Anwendungslogik und Datenschicht hinweg.",
-      },
-      {
-        role: "Freelance-Webentwickler",
-        company: "Selbstständig",
-        period: "2025 — Heute",
-        description:
-          "Kunden- und Eigenprojekte von A bis Z. Konzeption, Umsetzung und Launch der offiziellen Website für Sadaf Stone mit Next.js und Tailwind CSS.",
-      },
-    ],
+    items: getResume("de").experience.map((entry) => ({ ...entry, description: entry.bullets.join(" ") })),
   },
 
   skills: {
@@ -86,111 +68,13 @@ const de: Dictionary = {
     description:
       "Ein Überblick über die Technologien und Praktiken, mit denen ich in der Web-, Backend- und Mobile-Entwicklung arbeite.",
     coreLabel: "Kern-Stack",
-    coreStack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "NestJS",
-      "React Native",
-      "PostgreSQL",
-      "Docker",
-    ],
-    categories: [
-      {
-        key: "frontend",
-        items: [
-          "React",
-          "Next.js",
-          "TypeScript",
-          "JavaScript",
-          "HTML5",
-          "CSS3",
-          "Tailwind CSS",
-          "Responsive Webdesign",
-          "RTL-Oberflächen",
-          "Komponentenbasierte Architektur",
-        ],
-      },
-      {
-        key: "backend",
-        items: [
-          "Node.js",
-          "NestJS",
-          "REST-APIs",
-          "Supabase",
-          "Authentifizierung",
-          "Autorisierung",
-          "API-Integration",
-          "Serverless Functions",
-          "Edge Functions",
-        ],
-      },
-      {
-        key: "database",
-        items: [
-          "PostgreSQL",
-          "SQLite",
-          "SQL",
-          "Datenbankdesign",
-          "Datenmodellierung",
-          "Lokale Datenpersistenz",
-        ],
-      },
-      {
-        key: "mobile",
-        items: [
-          "React Native",
-          "Expo",
-          "Expo Router",
-          "Android-Entwicklung",
-          "Responsive Mobile Interfaces",
-          "Offline-First-Anwendungen",
-        ],
-      },
-      {
-        key: "devops",
-        items: [
-          "Docker",
-          "Git",
-          "GitHub",
-          "Vercel",
-          "Supabase CLI",
-          "Deployment-Workflows",
-          "Environment-Konfiguration",
-        ],
-      },
-      {
-        key: "design",
-        items: [
-          "Figma",
-          "UI-Design",
-          "UX-Design",
-          "Designsysteme",
-          "Wireframing",
-          "Prototyping",
-          "Produktdenken",
-        ],
-      },
-      {
-        key: "practices",
-        items: [
-          "Debugging",
-          "Performance-Optimierung",
-          "SEO-Grundlagen",
-          "Barrierefreiheit",
-          "Sauberer Code",
-          "Wiederverwendbare Komponenten",
-          "Versionskontrolle",
-        ],
-      },
-    ],
+
   },
 
   about: {
     sectionLabel: "Über mich",
     headline: "Vom Interface bis zur Datenbank – Schicht für Schicht.",
-    subheadline: "Full-Stack-Web- und Mobile-Entwickler",
+    subheadline: resumeCopy.de.title,
     bio: [
       "Ich bin Aisa Lotfi, Full-Stack-Web- und Mobile-Entwickler. Ich begleite Produkte vom Interface über die Anwendungslogik bis zum Backend, zur Datenbank und zum Deployment – und es ist mir wichtig, wie diese Schichten zusammenspielen.",
       "Mein Fokus liegt auf Benutzerfreundlichkeit, Performance und sauberer Architektur: wartbarer Code, Oberflächen, die sich schnell anfühlen, und Produkte, die ein echtes Problem lösen statt nur Funktionen zu zeigen.",
@@ -248,7 +132,7 @@ const de: Dictionary = {
       languages: "Sprachen",
     },
     details: {
-      location: "Hamedan, Iran",
+      location: resumeCopy.de.location,
       timezone: "UTC+3:30 (IRST)",
       response: "Innerhalb von 24 Std.",
       languages: "EN · FA · DE",
@@ -256,8 +140,8 @@ const de: Dictionary = {
     social: {
       github: "GitHub",
       linkedin: "LinkedIn",
-      email: "aisalotfi2706@gmail.com",
-      phone: "+98 905 060 4955",
+      email: person.email,
+      phone: person.phone,
       telegram: "Telegram",
       whatsapp: "WhatsApp",
     },
@@ -282,72 +166,6 @@ const de: Dictionary = {
     description:
       "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     cta: "Zurück zur Startseite",
-  },
-
-  resumePage: {
-    meta: {
-      title: "Lebenslauf",
-      description:
-        "Lebenslauf von Aisa Lotfi – Full-Stack-Web- und Mobile-Entwickler (React, Next.js, NestJS, React Native, PostgreSQL).",
-    },
-    introduction:
-      "Full-Stack-Web- und Mobile-Entwickler. Ein Jahr Berufspraktikum plus eigenständige Kundenprojekte – moderne Anwendungen vom Interface über das Backend bis zum Deployment.",
-    backToHome: "Zurück zur Startseite",
-    educationTitle: "Ausbildung",
-    projectsTitle: "Projekte",
-    experienceTitle: "Erfahrung",
-    skillsTitle: "Skills",
-    skillCategories: [
-      {
-        key: "frontend",
-        items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
-      },
-      {
-        key: "backend",
-        items: ["Node.js", "NestJS", "REST-APIs", "Supabase", "Authentifizierung"],
-      },
-      {
-        key: "database",
-        items: ["PostgreSQL", "SQLite", "SQL", "Datenmodellierung"],
-      },
-      {
-        key: "mobile",
-        items: ["React Native", "Expo", "Expo Router"],
-      },
-      {
-        key: "devops",
-        items: ["Docker", "Git", "GitHub", "Vercel"],
-      },
-    ],
-    education: {
-      degree: "B.Sc. Computer Engineering",
-      school: "Hamedan",
-      year: "2022 — Heute",
-    },
-    projects: [
-      { name: "Sadaf Stone – offizielle Firmenwebsite", tech: ["Next.js", "TypeScript", "Tailwind CSS"] },
-      { name: "E-Commerce-App", tech: ["React", "Node.js"] },
-      { name: "Admin-Dashboard", tech: ["React", "TypeScript"] },
-    ],
-    experience: [
-      {
-        role: "Praktikum als Full-Stack-Entwickler",
-        company: "Shabakeh Avin Radin – Technologiepark Hamedan",
-        period: "1 Jahr",
-        description:
-          "Full-Stack-Webentwicklung über Interface, Anwendungslogik und Datenschicht.",
-      },
-      {
-        role: "Freelance-Webentwickler",
-        company: "Selbstständig",
-        period: "2025 — Heute",
-        description:
-          "Kunden- und Eigenprojekte, darunter die offizielle Sadaf-Stone-Website.",
-      },
-    ],
-    downloadPdf: "Englisches PDF herunterladen",
-    downloadNote:
-      "Drucken Sie diese Seite oder speichern Sie sie über Ihren Browser als PDF.",
   },
 
   footer: {

@@ -1,3 +1,4 @@
+import { person } from "@/data/resume";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/motion/Reveal";
@@ -61,10 +62,10 @@ function WhatsAppIcon() {
 
 export function ContactSection({ locale, dict }: ContactSectionProps) {
   const socials = [
-    { href: "https://github.com/aisalotfi", label: dict.contact.social.github, Icon: GitHubIcon, external: true },
-    { href: "https://linkedin.com/in/aisalotfi", label: dict.contact.social.linkedin, Icon: LinkedInIcon, external: true },
-    { href: "mailto:aisalotfi2706@gmail.com", label: dict.contact.social.email, Icon: MailIcon, external: false },
-    { href: "tel:+989050604955", label: dict.contact.social.phone, Icon: PhoneIcon, external: false },
+    { href: person.github, label: dict.contact.social.github, Icon: GitHubIcon, external: true },
+    { href: person.linkedin, label: dict.contact.social.linkedin, Icon: LinkedInIcon, external: true },
+    { href: `mailto:${person.email}`, label: dict.contact.social.email, Icon: MailIcon, external: false },
+    { href: person.phoneHref, label: dict.contact.social.phone, Icon: PhoneIcon, external: false },
     { href: "https://t.me/aisalotfi", label: dict.contact.social.telegram, Icon: TelegramIcon, external: true },
     { href: "https://wa.me/989050604955", label: dict.contact.social.whatsapp, Icon: WhatsAppIcon, external: true },
   ];

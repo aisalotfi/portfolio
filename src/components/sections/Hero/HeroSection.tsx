@@ -1,3 +1,4 @@
+import { person } from "@/data/resume";
 import { Button } from "@/components/ui/Button";
 import type { Dictionary, Locale } from "@/i18n";
 
@@ -48,9 +49,9 @@ function WhatsAppIcon() {
 }
 
 const SOCIALS = [
-  { href: "https://github.com/aisalotfi", labelKey: "github" as const, Icon: GitHubIcon },
-  { href: "https://linkedin.com/in/aisalotfi", labelKey: "linkedin" as const, Icon: LinkedInIcon },
-  { href: "mailto:aisalotfi2706@gmail.com", labelKey: "email" as const, Icon: MailIcon },
+  { href: person.github, labelKey: "github" as const, Icon: GitHubIcon },
+  { href: person.linkedin, labelKey: "linkedin" as const, Icon: LinkedInIcon },
+  { href: `mailto:${person.email}`, labelKey: "email" as const, Icon: MailIcon },
   { href: "https://t.me/aisalotfi", labelKey: "telegram" as const, Icon: TelegramIcon },
   { href: "https://wa.me/989050604955", labelKey: "whatsapp" as const, Icon: WhatsAppIcon },
 ];

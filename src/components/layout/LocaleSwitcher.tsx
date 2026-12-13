@@ -53,7 +53,7 @@ export function LocaleSwitcher({
             onClick={() => swap(code)}
             disabled={isActive}
             aria-pressed={isActive}
-            aria-label={localeMeta[code].label}
+            aria-label={localeMeta[code].nativeLabel}
             lang={localeMeta[code].htmlLang}
             className={cn(
               "relative z-10 min-w-[34px] rounded-full px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] transition-colors duration-300 md:min-w-[38px] md:px-2.5",
